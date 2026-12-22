@@ -15,12 +15,12 @@ pipeline {                                      // 1 // Defines the start of the
 
         stage('SonarQube analysis') {          // 6 // Creates a stage named 'SonarQube analysis'
             environment {                     // 7 // Defines environment variables specific to this stage
-                scannerHome = tool 'aemtech-sonar-scanner'
+                scannerHome = tool 'santanu-sonar-scaner'
                                                 // Sets the SonarQube scanner tool
             }                                 // 7 // Ends the environment block for this stage
 
             steps {                            // 8 // Defines the steps that will be executed in this stage
-                withSonarQubeEnv('aemtech-sonarqube-server') {
+                withSonarQubeEnv('santanu-sonarqube-server') {
                                                 // Executes the SonarQube analysis within the SonarQube environment
                     sh "${scannerHome}/bin/sonar-scanner"
                                                 // Runs the SonarQube Scanner tool
